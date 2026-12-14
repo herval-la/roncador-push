@@ -1,7 +1,115 @@
+
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b46"><title>Central de Notificações Roncador</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style> *{box-sizing:border-box}body{margin:0;background:#102b46;color:white;font:16px system-ui;min-height:100vh;display:grid;place-items:center;padding:24px}main{max-width:420px;width:100%;text-align:center}h1{font-size:36px;margin-bottom:0}h2{font-size:25px}p{line-height:1.6;color:#dce8f2}button{background:#087b56;color:white;border:0;border-radius:12px;padding:17px;width:100%;font:600 17px system-ui}button:disabled{opacity:.6}small{display:block;margin:22px 0;color:#dce8f2}.bell{font-size:54px;margin-top:30px}hr{border:0;border-top:1px solid #49647a;margin:24px 0}</style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head><body><main><h1>ENGEMAN</h1><small>PROJETO RONCADOR</small><hr><div class="bell">🔔</div><h2>Central de Notificações</h2><p>Receba os comunicados da coordenação diretamente no seu celular.</p><button id="activate" disabled>Ativar notificações</button><p id="status" role="status">Carregando serviço de notificações…</p><small>No iPhone (iOS 16.4 ou superior), abra no Safari, toque em Compartilhar e Adicionar à Tela de Início. Abra pelo ícone criado e ative as notificações.</small><small>Inscrição voluntária. Não informe dados pessoais nesta página. A inscrição não representa aprovação para receber comunicados internos.</small><hr><small>ENGEMAN • MACAÉ</small></main><script>
-window.OneSignalDeferred=window.OneSignalDeferred||[];
-const button=document.getElementById('activate'),status=document.getElementById('status');
-window.OneSignalDeferred.push(async function(OneSignal){try{await OneSignal.init({appId:'f065b22a-60a9-414a-b6d7-985e25af32ac',serviceWorkerPath:'/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/'}});function refresh(){const active=OneSignal.User.PushSubscription.optedIn;status.textContent=active?'Notificações ativadas neste dispositivo.':'Toque no botão para autorizar as notificações.';button.disabled=!!active;}OneSignal.User.PushSubscription.addEventListener('change',refresh);button.onclick=async()=>{try{await OneSignal.Notifications.requestPermission();if(OneSignal.Notifications.permission)await OneSignal.User.PushSubscription.optIn();refresh();if(!OneSignal.Notifications.permission)status.textContent='Permissão não concedida. Confira as configurações do navegador.';}catch(e){status.textContent='Não foi possível ativar. Confira as permissões e tente novamente.';}};refresh();}catch(e){status.textContent='Serviço indisponível neste navegador. Confira as instruções e tente novamente.';}});
-setTimeout(()=>{if(button.disabled&&status.textContent.startsWith('Carregando'))status.textContent='Não foi possível carregar o serviço. Verifique a conexão ou o navegador.';},15000);
-</script></body></html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Central de Notificações Roncador</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#102b46;color:white;font:16px system-ui;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{max-width:420px;width:100%;text-align:center}
+h1{font-size:36px;margin-bottom:0}
+h2{font-size:25px}
+p{line-height:1.6;color:#dce8f2}
+button{background:#087b56;color:white;border:0;border-radius:12px;padding:17px;width:100%;font:600 17px system-ui}
+button:disabled{opacity:.6}
+small{display:block;margin:22px 0;color:#dce8f2}
+.bell{font-size:54px;margin-top:30px}
+hr{border:0;border-top:1px solid #49647a;margin:24px 0}
+</style>
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</head>
+
+<body>
+<main>
+<h1>ENGEMAN</h1>
+<small>PROJETO RONCADOR</small>
+<hr>
+
+<div class="bell">🔔</div>
+
+<h2>Central de Notificações</h2>
+
+<p>Receba os comunicados da coordenação diretamente no seu celular.</p>
+
+<button id="activate" disabled>Ativar notificações</button>
+
+<p id="status" role="status">Carregando serviço de notificações…</p>
+
+<small>No iPhone (iOS 16.4 ou superior), abra no Safari, toque em Compartilhar e Adicionar à Tela de Início. Abra pelo ícone criado e ative as notificações.</small>
+
+<small>Inscrição voluntária. Não informe dados pessoais nesta página. A inscrição não representa aprovação para receber comunicados internos.</small>
+
+<hr>
+<small>ENGEMAN • MACAÉ</small>
+</main>
+
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+const button = document.getElementById('activate');
+const status = document.getElementById('status');
+
+window.OneSignalDeferred.push(async function(OneSignal) {
+    try {
+        await OneSignal.init({
+            appId: 'f065b22a-60a9-414a-b6d7-985e25af32ac',
+            serviceWorkerPath: '/OneSignalSDKWorker.js',
+            serviceWorkerParam: {
+                scope: '/'
+            }
+        });
+
+        function refresh() {
+            const active = OneSignal.User.PushSubscription.optedIn;
+
+            status.textContent = active
+                ? 'Notificações ativadas neste dispositivo.'
+                : 'Toque no botão para autorizar as notificações.';
+
+            button.disabled = !!active;
+        }
+
+        OneSignal.User.PushSubscription.addEventListener('change', refresh);
+
+        button.onclick = async () => {
+            try {
+                await OneSignal.Notifications.requestPermission();
+
+                if (OneSignal.Notifications.permission) {
+                    await OneSignal.User.PushSubscription.optIn();
+                }
+
+                refresh();
+
+                if (!OneSignal.Notifications.permission) {
+                    status.textContent = 'Permissão não concedida. Confira as configurações do navegador.';
+                }
+            } catch (e) {
+                status.textContent = 'Não foi possível ativar. Confira as permissões e tente novamente.';
+            }
+        };
+
+        refresh();
+
+    } catch (e) {
+        status.textContent = 'Serviço indisponível neste navegador. Confira as instruções e tente novamente.';
+    }
+});
+
+setTimeout(() => {
+    if (button.disabled && status.textContent.startsWith('Carregando')) {
+        status.textContent = 'Não foi possível carregar o serviço. Verifique a conexão ou o navegador.';
+    }
+}, 15000);
+</script>
+
+</body>
+</html>
