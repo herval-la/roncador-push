@@ -1,1 +1,23 @@
-{"id": "/roncador-push/", "name": "Central de Notifica\u00e7\u00f5es Roncador", "short_name": "Roncador", "start_url": "/roncador-push/", "scope": "/roncador-push/", "display": "standalone", "background_color": "#102b46", "theme_color": "#102b46", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+
+{
+  "id": "/",
+  "name": "Central de Notificações Roncador",
+  "short_name": "Roncador",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#102b46",
+  "theme_color": "#102b46",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
